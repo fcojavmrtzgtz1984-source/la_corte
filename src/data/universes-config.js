@@ -22,7 +22,7 @@
       intro:
         "Adéntrate en un bosque encantado donde la magia y el misterio dan forma a una experiencia única.",
       selloImagen: "./assets/sellos/malefica-icon.png",
-      selloReservado: "./assets/sellos/malefica.png",
+      selloReservado: "./assets/sellos/malefica-icon.png",
       encabezadoImagen: "./assets/headers/malefica-hero.webp",
       encabezadoVideo: "./assets/headers/malefica.mp4",
       encabezadoFoco: "center 48%",
@@ -67,7 +67,7 @@
       intro:
         "Descubre un universo submarino donde cada detalle esconde un secreto y cada deseo tiene un significado.",
       selloImagen: "./assets/sellos/ursula-icon.png",
-      selloReservado: "./assets/sellos/ursula.png",
+      selloReservado: "./assets/sellos/ursula-icon.png",
       encabezadoImagen: "./assets/headers/ursula-hero.webp",
       encabezadoVideo: "./assets/headers/Ursula.mp4",
       encabezadoFoco: "center 38%",
@@ -112,7 +112,7 @@
       intro:
         "En las profundidades de una sabana nocturna, bajo la mirada de la luna, comienza una celebración digna de un reino.",
       selloImagen: "./assets/sellos/scar-icon.png",
-      selloReservado: "./assets/sellos/scar.jpg",
+      selloReservado: "./assets/sellos/scar-icon.png",
       encabezadoImagen: "./assets/headers/scar-hero.webp",
       encabezadoVideo: "./assets/headers/Scar.mp4",
       encabezadoFoco: "center 35%",
@@ -157,7 +157,7 @@
       intro:
         "Entre palacios encantados y antiguos secretos, cada deseo abre las puertas a una experiencia extraordinaria.",
       selloImagen: "./assets/sellos/jafar-icon.png",
-      selloReservado: "./assets/sellos/jafar.png",
+      selloReservado: "./assets/sellos/jafar-icon.png",
       encabezadoImagen: "./assets/headers/jafar-hero.webp",
       encabezadoVideo: "./assets/headers/jafar.mp4",
       encabezadoFoco: "center 42%",
