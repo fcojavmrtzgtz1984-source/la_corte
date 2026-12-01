@@ -1,8 +1,9 @@
 /**
- * LA CORTE DE LAS SOMBRAS — VESTÍBULO (PORTADA PRINCIPAL)
- * ========================================================
- * Primera pantalla cinematográfica: concepto, frase, explicación breve
- * y botón "Explorar los reinos". Sin contador (vive en cada reino).
+ * LA CORTE DE LAS SOMBRAS — VESTÍBULO (EL GRAN SALÓN)
+ * ====================================================
+ * Primera pantalla cinematográfica con el video del Gran Salón en bucle,
+ * el título de la experiencia y los cuatro sellos ceremoniales suspendidos
+ * como accesos interactivos directos a cada reino.
  */
 (function (CS) {
   CS.renderPortadaView = function (root, onNavigate) {
@@ -10,6 +11,25 @@
     var q = CS.EVENT_CONFIG.quinceanera;
     var f = CS.EVENT_CONFIG.fechaObjetivo;
     var guide = CS.isGuideActive();
+
+    var suspendedSeals = CS.UNIVERSES.map(function (u, idx) {
+      return (
+        '<button type="button" class="hall-seal hall-seal--' + u.id + '" ' +
+          'style="--seal-delay:' + (idx * -1.4) + 's;" ' +
+          'data-nav-universe="' + u.id + '" ' +
+          'aria-label="Ingresar a ' + u.titulo + '">' +
+          '<span class="hall-seal__aura" aria-hidden="true"></span>' +
+          '<span class="hall-seal__ring" aria-hidden="true"></span>' +
+          '<span class="hall-seal__medallion">' + CS.getSealHTML(u) + "</span>" +
+          '<span class="hall-seal__shadow" aria-hidden="true"></span>' +
+          '<span class="hall-seal__meta">' +
+            '<span class="hall-seal__order">Reino ' + u.orden + "</span>" +
+            '<span class="hall-seal__name">' + u.titulo + "</span>" +
+            '<span class="hall-seal__sub">' + u.nombreCorto + "</span>" +
+          "</span>" +
+        "</button>"
+      );
+    }).join("");
 
     var steps = guide
       ? '<div class="guide-steps guide-only reveal" role="note">' +
@@ -30,25 +50,32 @@
 
     root.innerHTML =
       '<div class="view-container lobby">' +
-        '<section class="lobby-hero" id="lobby-hero">' +
-          '<div class="lobby-hero__art" aria-hidden="true">' + CS.getLobbyCompositionSVG() + "</div>" +
+        '<section class="lobby-hero lobby-hero--hall" id="lobby-hero">' +
+          '<div class="lobby-hero__backdrop" aria-hidden="true">' +
+            '<video class="lobby-hero__video" src="./assets/headers/vestibulo.mp4" poster="./assets/headers/vestibulo-hero.webp" autoplay muted loop playsinline preload="auto"></video>' +
+            '<div class="lobby-hero__scrim"></div>' +
+          "</div>" +
+
           '<div class="lobby-hero__content">' +
-            '<div class="lobby-crest lobby-anim d1">' + CS.getPalaceCrestSVG() + "</div>" +
-            '<p class="lobby-eyebrow lobby-anim d2">' + c.edicion + " · " + q.nombreCompleto + "</p>" +
-            '<h1 class="lobby-title lobby-anim d3">' +
+            '<p class="lobby-eyebrow lobby-anim d1">' + c.edicion + " · " + q.nombreCompleto + "</p>" +
+            '<h1 class="lobby-title lobby-anim d2">' +
               '<span class="lobby-title__line">La Corte</span>' +
               '<span class="lobby-title__small">de las</span>' +
               '<span class="lobby-title__line">Sombras</span>' +
             "</h1>" +
-            '<p class="lobby-phrase lobby-anim d4">' + c.citaPortada + "</p>" +
-            '<p class="lobby-explain lobby-anim d5">' + c.explicacion + "</p>" +
-            '<div class="lobby-actions lobby-anim d6">' +
-              '<button type="button" class="btn-lux" data-scroll-to="reinos">Explorar los reinos <span aria-hidden="true">↓</span></button>' +
-              '<p class="lobby-date">' + f.diaSemana + " · " + f.fechaLegible + "</p>" +
+            '<p class="lobby-phrase lobby-anim d3">' + c.citaPortada + "</p>" +
+            '<p class="lobby-date lobby-anim d4">' + f.diaSemana + " · " + f.fechaLegible + "</p>" +
+          "</div>" +
+
+          '<div class="hall-seals-wrap lobby-anim d5">' +
+            '<p class="hall-seals-cue">Selecciona un sello para ingresar a su reino</p>' +
+            '<div class="hall-seals-stage" role="navigation" aria-label="Sellos de los cuatro reinos">' +
+              suspendedSeals +
             "</div>" +
           "</div>" +
-          '<button type="button" class="lobby-scroll-cue" data-scroll-to="reinos" aria-label="Desplázate para descubrir los cuatro reinos">' +
-            "<span>Descubre los cuatro reinos</span>" +
+
+          '<button type="button" class="lobby-scroll-cue" data-scroll-to="reinos" aria-label="Explorar detalles de los cuatro reinos">' +
+            "<span>Explorar los reinos</span>" +
             '<span class="lobby-scroll-cue__line" aria-hidden="true"></span>' +
           "</button>" +
         "</section>" +
@@ -75,7 +102,18 @@
     CS.bindScrollTo(root);
     CS.mountReveal(root);
 
-    // La barra flotante aparece al dejar atrás la primera pantalla
+    var hallVideo = root.querySelector(".lobby-hero__video");
+    if (hallVideo) {
+      hallVideo.muted = true;
+      hallVideo.loop = true;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var playPromise = hallVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      }
+    }
+
     var hero = root.querySelector("#lobby-hero");
     var io = null;
     if (hero && "IntersectionObserver" in window) {
@@ -87,6 +125,11 @@
     }
 
     return function () {
+      if (hallVideo) {
+        hallVideo.pause();
+        hallVideo.removeAttribute("src");
+        hallVideo.load();
+      }
       if (io) io.disconnect();
     };
   };
