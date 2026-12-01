@@ -40,6 +40,30 @@
     linear-gradient(180deg, rgba(5, 4, 8, 0.62) 0%, rgba(5, 4, 8, 0.16) 38%, rgba(5, 4, 8, 0.52) 76%, var(--u-bg) 100%);
 }
 
+/* ─── Firma discreta de K4 Code Studio en el Gran Salón ─── */
+.lobby-studio-badge {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 3;
+  width: clamp(72px, 7vw, 94px);
+  padding: 5px;
+  border-radius: 10px;
+  background: #121212;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  opacity: 0.84;
+  transition: opacity 0.3s ease;
+}
+.lobby-studio-badge:hover {
+  opacity: 1;
+}
+.lobby-studio-badge__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
 /* ─── Contenido Superior del Gran Salón ─── */
 .lobby-hero__content {
   position: relative;
@@ -472,6 +496,14 @@
 
 @media (max-width: 600px) {
   .lobby-hero { padding: 22px 14px 48px; gap: 14px; }
+  .lobby-studio-badge {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 68px;
+    margin-bottom: -4px;
+    opacity: 0.88;
+  }
   .lobby-title__line { font-size: clamp(1.85rem, 8vw, 2.5rem); }
   .lobby-phrase { font-size: 0.98rem; margin-top: 8px; }
   .hall-seal { padding: 8px 4px; }

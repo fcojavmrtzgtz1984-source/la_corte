@@ -88,9 +88,8 @@
   CS.renderStudioCreditHTML = function () {
     return (
       '<div class="studio-credit" aria-label="Créditos de diseño y desarrollo">' +
-        '<div class="studio-brand-slot">' +
-          '<span class="studio-brand-name">K4 CODE STUDIO</span>' +
-          '<span class="studio-brand-tag">Espacio reservado para logotipo</span>' +
+        '<div class="studio-logo-frame">' +
+          '<img class="studio-logo-img" src="./assets/brand/k4-logo-negro.jpg" alt="K4 Code Studio — Creatividad que deja huella" width="640" height="526" loading="lazy" decoding="async" />' +
         "</div>" +
         '<p class="studio-author">Creado y diseñado por Francisco Javier Martínez Gutiérrez</p>' +
       "</div>"

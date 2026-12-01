@@ -114,43 +114,34 @@ fieldset { border: 0; min-width: 0; }
   object-fit: contain;
 }
 
-/* ─── Crédito y espacio de marca K4 CODE STUDIO ─── */
+/* ─── Crédito y firma oficial K4 CODE STUDIO ─── */
 .studio-credit {
   margin-top: 28px;
-  padding-top: 20px;
+  padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   text-align: center;
 }
-.studio-brand-slot {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 8px 18px;
-  border: 1px dashed rgba(212, 175, 55, 0.28);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+.studio-logo-frame {
+  width: clamp(118px, 16vw, 152px);
+  padding: 6px;
+  border-radius: 12px;
+  background: #121212;
+  border: 1px solid rgba(212, 175, 55, 0.24);
 }
-.studio-brand-name {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
-  color: var(--u-accent);
-}
-.studio-brand-tag {
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(248, 246, 240, 0.45);
+.studio-logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
 }
 .studio-author {
   font-family: var(--font-elegante);
   font-size: 0.98rem;
-  color: rgba(248, 246, 240, 0.76);
+  color: rgba(248, 246, 240, 0.78);
 }
 
 /* ─── Pantalla de carga ─── */

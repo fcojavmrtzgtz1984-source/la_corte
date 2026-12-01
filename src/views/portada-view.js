@@ -56,6 +56,10 @@
             '<div class="lobby-hero__scrim"></div>' +
           "</div>" +
 
+          '<div class="lobby-studio-badge lobby-anim d1" aria-label="K4 Code Studio">' +
+            '<img class="lobby-studio-badge__img" src="./assets/brand/k4-logo-negro.jpg" alt="K4 Code Studio" width="640" height="526" decoding="async" />' +
+          "</div>" +
+
           '<div class="lobby-hero__content">' +
             '<p class="lobby-eyebrow lobby-anim d1">' + c.edicion + " · " + q.nombreCompleto + "</p>" +
             '<h1 class="lobby-title lobby-anim d2">' +
