@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="La Corte de las Sombras — Invitación digital de XV años en cuatro reinos" />
+  <meta name="theme-color" content="#05050A" />
+  <title>La Corte de las Sombras — XV Años</title>
+  <link rel="stylesheet" href="./src/styles/global.css" />
+  <link rel="stylesheet" href="./src/styles/nav.css" />
+  <link rel="stylesheet" href="./src/styles/ambient.css" />
+  <link rel="stylesheet" href="./src/styles/guide.css" />
+  <link rel="stylesheet" href="./src/styles/portada.css" />
+  <link rel="stylesheet" href="./src/styles/universes.css" />
+</head>
+<body data-realm="portada">
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loading-crest"></div>
+    <p class="loading-label">La Corte de las Sombras</p>
+  </div>
+
+  <!-- Capas decorativas fijas: nunca reciben eventos ni hacen scroll -->
+  <div id="ambient" aria-hidden="true"></div>
+  <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Contenido: el scroll lo hace el documento de forma nativa -->
+  <div id="app"></div>
+
+  <nav id="realm-dock" class="realm-dock" aria-label="Navegación entre reinos"></nav>
+  <div id="portal-transition" aria-hidden="true"></div>
+
+  <script defer src="./src/data/event-config.js"></script>
+  <script defer src="./src/data/universes-config.js"></script>
+  <script defer src="./src/presentation/guide-notes.js"></script>
+  <script defer src="./src/services/rsvp-service.js"></script>
+  <script defer src="./src/components/ornaments.js"></script>
+  <script defer src="./src/components/ambient.js"></script>
+  <script defer src="./src/components/particles.js"></script>
+  <script defer src="./src/components/transitions.js"></script>
+  <script defer src="./src/components/reveal.js"></script>
+  <script defer src="./src/components/guide-note.js"></script>
+  <script defer src="./src/components/countdown.js"></script>
+  <script defer src="./src/components/navigation.js"></script>
+  <script defer src="./src/components/seal-navigation.js"></script>
+  <script defer src="./src/components/rsvp-form.js"></script>
+  <script defer src="./src/components/gallery.js"></script>
+  <script defer src="./src/views/portada-view.js"></script>
+  <script defer src="./src/universes/universe-view.js"></script>
+  <script defer src="./src/main.js"></script>
+</body>
+</html>

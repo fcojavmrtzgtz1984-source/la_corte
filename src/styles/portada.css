@@ -1,0 +1,218 @@
+/* =====================================================================
+   LA CORTE DE LAS SOMBRAS — VESTÍBULO (PORTADA CINEMATOGRÁFICA)
+   ===================================================================== */
+
+.lobby-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px 88px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.lobby-hero__art {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: min(62vh, 520px);
+  pointer-events: none;
+  z-index: 0;
+}
+.lobby-hero__art svg { width: 100%; height: 100%; }
+
+.lb-ring { transform-origin: 720px 250px; animation: spin 70s linear infinite; }
+.lb-ring--slow { animation-duration: 110s; animation-direction: reverse; }
+.lb-window { opacity: 0.45; animation: winPulse 4s ease-in-out infinite alternate; }
+.lb-window--2 { animation-delay: 1s; }
+.lb-window--3 { animation-delay: 2s; }
+.lb-window--4 { animation-delay: 3s; }
+@keyframes winPulse { from { opacity: 0.28; } to { opacity: 0.85; } }
+
+.lobby-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lobby-crest { width: 78px; height: 78px; margin-bottom: 14px; filter: drop-shadow(0 0 22px rgba(212,175,55,0.45)); }
+.lobby-eyebrow {
+  font-family: var(--font-display); font-size: clamp(0.64rem, 1.5vw, 0.78rem);
+  letter-spacing: 0.36em; text-transform: uppercase; color: #FDE68A; margin-bottom: 12px;
+}
+
+.lobby-title {
+  display: flex; flex-direction: column; align-items: center;
+  font-family: var(--font-editorial); font-weight: 700;
+  line-height: 1.02; letter-spacing: 0.06em;
+  text-shadow: 0 12px 45px rgba(212, 175, 55, 0.25);
+}
+.lobby-title__line {
+  font-size: clamp(2.3rem, 7vw, 4.8rem);
+  background: linear-gradient(180deg, #FFFDF7 18%, #D4AF37 74%, #9A7B2C 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lobby-title__small {
+  font-family: var(--font-elegante); font-style: italic; font-weight: 400;
+  font-size: clamp(1rem, 2.2vw, 1.45rem); letter-spacing: 0.3em;
+  text-transform: lowercase; color: rgba(248, 246, 240, 0.72); margin: 4px 0;
+}
+
+.lobby-phrase {
+  max-width: 600px; margin-top: 18px;
+  font-family: var(--font-elegante); font-style: italic;
+  font-size: clamp(1.12rem, 2.5vw, 1.46rem); line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+}
+.lobby-explain {
+  max-width: 560px; margin-top: 12px;
+  font-size: clamp(0.88rem, 1.6vw, 0.98rem);
+  color: rgba(248, 246, 240, 0.72);
+}
+
+.lobby-actions {
+  margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.lobby-date {
+  font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.26em;
+  text-transform: uppercase; color: rgba(253, 230, 138, 0.72);
+}
+
+.lobby-anim { opacity: 0; transform: translateY(16px); animation: lobbyUp 0.9s var(--ease-cinematic) forwards; }
+.d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.2s; } .d3 { animation-delay: 0.3s; }
+.d4 { animation-delay: 0.45s; } .d5 { animation-delay: 0.58s; } .d6 { animation-delay: 0.72s; }
+@keyframes lobbyUp { to { opacity: 1; transform: none; } }
+
+/* Indicación visual de contenido debajo */
+.lobby-scroll-cue {
+  position: absolute; left: 50%; bottom: 20px; z-index: 2;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: transparent; border: 0; cursor: pointer;
+  font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.24em;
+  text-transform: uppercase; color: rgba(248, 246, 240, 0.62);
+  padding: 6px 12px;
+}
+.lobby-scroll-cue__line {
+  width: 1px; height: 28px;
+  background: linear-gradient(180deg, #D4AF37, transparent);
+  animation: cuePulse 2s ease-in-out infinite;
+}
+@keyframes cuePulse {
+  0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
+  50%      { transform: scaleY(1); opacity: 1; }
+}
+
+/* ─── Sección de los cuatro reinos ─── */
+.lobby-realms {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.portal-card {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 360px; padding: 24px 20px 20px; text-align: left;
+  border-radius: 16px; border: 1px solid var(--portal-border, rgba(255,255,255,0.16));
+  background: var(--portal-bg, #0B0D14);
+  color: #F8F6F0; cursor: pointer; overflow: hidden;
+  transition: transform 0.45s var(--ease-cinematic), box-shadow 0.45s, border-color 0.35s, opacity 0.9s var(--ease-cinematic);
+}
+.portal-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--portal-glow), transparent 70%);
+  opacity: 0.42; transition: opacity 0.4s; pointer-events: none;
+}
+.portal-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--portal-accent);
+  box-shadow: 0 24px 55px rgba(0,0,0,0.72), 0 0 34px var(--portal-glow);
+}
+.portal-card:hover::before { opacity: 0.92; }
+
+.portal-art {
+  position: absolute; inset: auto -10% -8px -10%; height: 110px;
+  opacity: 0.26; pointer-events: none; transition: opacity 0.4s, transform 0.6s var(--ease-cinematic);
+}
+.portal-art svg { width: 100%; height: 100%; }
+.portal-card:hover .portal-art { opacity: 0.5; transform: scale(1.05); }
+
+.portal-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.portal-top { display: flex; justify-content: space-between; align-items: center; }
+.portal-roman {
+  font-family: var(--font-display); font-size: 0.68rem; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--portal-accent);
+}
+.portal-emblem { width: 52px; height: 52px; transition: transform 0.5s var(--ease-cinematic); }
+.portal-card:hover .portal-emblem { transform: scale(1.1) rotate(4deg); }
+.portal-name { font-family: var(--font-editorial); font-size: 1.32rem; line-height: 1.2; color: #fff; margin-top: 6px; }
+.portal-desc { font-size: 0.85rem; line-height: 1.55; color: rgba(248, 246, 240, 0.76); }
+.portal-ambience {
+  display: inline-block; margin-top: 4px;
+  font-family: var(--font-display); font-size: 0.58rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--portal-accent); opacity: 0.88;
+}
+
+.portal-cta {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 22px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);
+  font-family: var(--font-display); font-size: 0.68rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--portal-accent);
+}
+.portal-cta-arrow { transition: transform 0.3s; }
+.portal-card:hover .portal-cta-arrow { transform: translateX(5px); }
+
+.portal-card[data-universe="malefica"] {
+  --portal-bg: linear-gradient(165deg, #0D1F16 0%, #050907 78%);
+  --portal-border: rgba(16, 185, 129, 0.34); --portal-accent: #34D399; --portal-glow: rgba(16, 185, 129, 0.34);
+}
+.portal-card[data-universe="ursula"] {
+  --portal-bg: linear-gradient(165deg, #16123B 0%, #040615 78%);
+  --portal-border: rgba(45, 212, 191, 0.32); --portal-accent: #2DD4BF; --portal-glow: rgba(139, 92, 246, 0.42);
+}
+.portal-card[data-universe="scar"] {
+  --portal-bg: linear-gradient(165deg, #122717 0%, #050A06 78%);
+  --portal-border: rgba(34, 197, 94, 0.32); --portal-accent: #86EFAC; --portal-glow: rgba(34, 197, 94, 0.34);
+}
+.portal-card[data-universe="jafar"] {
+  --portal-bg: linear-gradient(165deg, #270B1A 0%, #090306 78%);
+  --portal-border: rgba(212, 175, 55, 0.38); --portal-accent: #FBBF24; --portal-glow: rgba(212, 175, 55, 0.36);
+}
+
+.lobby-footer {
+  max-width: 720px; margin: 28px auto 0; padding: 28px 20px 10px;
+  text-align: center; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.lobby-footer__quote {
+  font-family: var(--font-elegante); font-style: italic; font-size: 1.08rem;
+  color: rgba(248, 246, 240, 0.68);
+}
+.lobby-footer__sign {
+  margin-top: 8px; font-family: var(--font-display); font-size: 0.68rem;
+  letter-spacing: 0.24em; text-transform: uppercase; color: #D4AF37;
+}
+
+@media (max-width: 1024px) {
+  .portals-grid { grid-template-columns: repeat(2, 1fr); }
+  .portal-card { min-height: 300px; }
+}
+@media (max-width: 600px) {
+  .lobby-hero { padding: 28px 16px 76px; }
+  .lobby-crest { width: 62px; height: 62px; }
+  .lobby-realms { padding: 36px 14px 20px; }
+  .portals-grid { grid-template-columns: 1fr; gap: 14px; }
+  .portal-card { min-height: 240px; padding: 20px 18px; }
+}

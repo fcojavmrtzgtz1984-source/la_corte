@@ -1,0 +1,184 @@
+/* =====================================================================
+   LA CORTE DE LAS SOMBRAS — BARRA FLOTANTE Y TRANSICIONES
+   ===================================================================== */
+
+/* ─── Barra flotante entre reinos ─── */
+.realm-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 300;
+  transform: translate(-50%, calc(100% + 40px));
+  transition: transform 0.6s var(--ease-cinematic);
+  pointer-events: none;
+}
+body.dock-visible .realm-dock { transform: translate(-50%, 0); }
+body.dock-visible .realm-dock .dock-inner,
+body.dock-visible .realm-dock .dock-coach { pointer-events: auto; }
+
+.dock-inner {
+  display: flex; align-items: center; gap: 4px; padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--u-border);
+  /* Fondo opaco: sin backdrop-filter para no recalcular desenfoques al desplazar */
+  background: linear-gradient(180deg, rgba(16, 15, 24, 0.97), rgba(6, 6, 11, 0.98));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 26px var(--u-glow);
+}
+
+.dock-btn {
+  position: relative;
+  display: flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 6px 14px 6px 8px;
+  border: 1px solid transparent; border-radius: 999px;
+  background: transparent; color: rgba(248, 246, 240, 0.66);
+  font-family: var(--font-display); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+  white-space: nowrap; cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.dock-btn__icon { width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0; transition: transform 0.4s var(--ease-cinematic), filter 0.35s ease, opacity 0.35s ease; }
+.dock-btn__icon svg { width: 100%; height: 100%; }
+.dock-btn__icon--seal { width: 34px; height: 34px; opacity: 0.72; filter: saturate(0.85) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7)); }
+.dock-btn__icon--seal .seal-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dock-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.dock-btn:hover .dock-btn__icon { transform: scale(1.1); }
+.dock-btn:hover .dock-btn__icon--seal { opacity: 1; filter: saturate(1) drop-shadow(0 0 10px var(--u-glow)); }
+
+.dock-btn.is-active { color: #fff; }
+.dock-btn.is-active .dock-btn__icon--seal {
+  opacity: 1;
+  transform: scale(1.12);
+  animation: activeSealPulse 3.6s ease-in-out infinite;
+}
+.dock-btn[data-realm-btn="malefica"].is-active .dock-btn__icon--seal { filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.85)); }
+.dock-btn[data-realm-btn="ursula"].is-active .dock-btn__icon--seal   { filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.9)); }
+.dock-btn[data-realm-btn="scar"].is-active .dock-btn__icon--seal     { filter: drop-shadow(0 0 10px rgba(134, 239, 172, 0.85)); }
+.dock-btn[data-realm-btn="jafar"].is-active .dock-btn__icon--seal    { filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.9)); }
+
+@keyframes activeSealPulse {
+  0%, 100% { transform: scale(1.1); }
+  50%      { transform: scale(1.16); }
+}
+.dock-btn.is-active::after {
+  content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px;
+  margin-left: -2.5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor;
+}
+.dock-btn--home.is-active { background: rgba(212, 175, 55, 0.14); border-color: rgba(212, 175, 55, 0.5); color: #FDE68A; }
+.dock-btn[data-realm-btn="malefica"].is-active { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.55); color: #6EE7B7; box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
+.dock-btn[data-realm-btn="ursula"].is-active   { background: rgba(139, 92, 246, 0.18); border-color: rgba(45, 212, 191, 0.55); color: #5EEAD4; box-shadow: 0 0 18px rgba(139, 92, 246, 0.4); }
+.dock-btn[data-realm-btn="scar"].is-active     { background: rgba(34, 197, 94, 0.15); border-color: rgba(134, 239, 172, 0.5); color: #BBF7D0; box-shadow: 0 0 18px rgba(34, 197, 94, 0.32); }
+.dock-btn[data-realm-btn="jafar"].is-active    { background: rgba(212, 175, 55, 0.16); border-color: rgba(251, 191, 36, 0.55); color: #FCD34D; box-shadow: 0 0 18px rgba(245, 158, 11, 0.38); }
+
+.dock-btn--guide .eye-slash { opacity: 0; transition: opacity 0.2s; }
+.dock-btn--guide.is-off { opacity: 0.6; }
+.dock-btn--guide.is-off .eye-slash { opacity: 1; }
+.dock-btn--guide .dock-btn__icon { width: 24px; height: 24px; color: var(--u-accent); }
+
+.dock-sep { width: 1px; height: 26px; background: var(--u-border); margin: 0 2px; flex-shrink: 0; }
+
+/* Indicación inicial sobre la barra (solo versión de presentación) */
+.dock-coach {
+  position: absolute; left: 50%; bottom: calc(100% + 14px);
+  display: flex; align-items: flex-start; gap: 10px;
+  width: max-content; max-width: min(360px, 88vw);
+  padding: 12px 40px 12px 14px; border-radius: 14px;
+  border: 1px solid var(--u-accent);
+  background: linear-gradient(180deg, rgba(20, 18, 30, 0.98), rgba(8, 8, 14, 0.98));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 22px var(--u-glow);
+  font-family: var(--font-elegante); font-style: italic; font-size: 1rem; line-height: 1.35; color: var(--u-text);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 8px);
+  transition: opacity 0.4s, transform 0.4s var(--ease-cinematic), visibility 0.4s;
+}
+.dock-coach::after {
+  content: ""; position: absolute; left: 50%; top: 100%; margin-left: -7px;
+  border: 7px solid transparent; border-top-color: var(--u-accent);
+}
+body.coach-visible .dock-coach { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.dock-coach__mark { color: var(--u-accent); font-style: normal; }
+.dock-coach__close {
+  position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%;
+  border: 0; background: transparent; color: var(--u-text-dim); cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .dock-btn { padding: 6px 10px 6px 6px; }
+  .dock-btn__label { font-size: 0.6rem; }
+}
+
+@media (max-width: 720px) {
+  .realm-dock {
+    left: 8px; right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    transform: translateY(calc(100% + 30px));
+  }
+  body.dock-visible .realm-dock { transform: none; }
+  .dock-inner { width: 100%; justify-content: space-between; gap: 2px; padding: 5px; border-radius: 20px; }
+  .dock-btn {
+    flex: 1 1 0; min-width: 0; flex-direction: column; gap: 3px;
+    min-height: 54px; padding: 6px 1px 8px; border-radius: 14px;
+    font-size: 0.5rem; letter-spacing: 0.04em;
+  }
+  .dock-btn__icon { width: 24px; height: 24px; }
+  .dock-btn__icon--seal { width: 26px; height: 26px; }
+  .dock-btn--guide .dock-btn__icon { width: 20px; height: 20px; }
+  .dock-btn__label { font-size: 0.5rem; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .dock-btn.is-active::after { bottom: 2px; }
+  .dock-sep { display: none; }
+  .dock-coach { font-size: 0.95rem; }
+}
+
+/* ─── Velo de transición entre reinos ─── */
+#portal-transition {
+  position: fixed; inset: 0; z-index: 900;
+  visibility: hidden; pointer-events: none;
+}
+#portal-transition.pt-active { visibility: visible; pointer-events: auto; }
+
+.pt-bg { position: absolute; inset: 0; background: #05050A; }
+.pt-to-portada  .pt-bg { background: radial-gradient(circle at 50% 45%, #2A2110 0%, #08070C 55%, #030305 100%); }
+.pt-to-malefica .pt-bg { background: radial-gradient(circle at 50% 45%, #0F3B28 0%, #1A0B2E 45%, #020403 100%); }
+.pt-to-ursula   .pt-bg { background: radial-gradient(circle at 50% 60%, #0E4D58 0%, #24105A 45%, #02030C 100%); }
+.pt-to-scar     .pt-bg { background: radial-gradient(circle at 70% 20%, #4D6B21 0%, #0D2A15 40%, #020502 100%); }
+.pt-to-jafar    .pt-bg { background: radial-gradient(circle at 50% 50%, #7A5212 0%, #4C0519 40%, #050103 100%); }
+
+.pt-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 20px; opacity: 0;
+}
+.pt-emblem { width: 84px; height: 84px; margin-bottom: 16px; filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.25)); }
+.pt-emblem svg { width: 100%; height: 100%; }
+.pt-kicker { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
+.pt-title { font-family: var(--font-editorial); font-size: clamp(1.5rem, 5vw, 2.6rem); color: #fff; margin-top: 8px; }
+
+.pt-cover .pt-center  { animation: ptTextIn 0.6s 0.15s ease forwards; }
+.pt-reveal .pt-center { opacity: 1; animation: ptTextOut 0.45s ease forwards; }
+@keyframes ptTextIn  { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes ptTextOut { from { opacity: 1; } to { opacity: 0; transform: scale(1.06); } }
+
+/* Cierre: forma del reino de ORIGEN */
+.pt-cover.pt-from-portada  .pt-bg { animation: ptFadeIn 0.6s ease forwards; }
+.pt-cover.pt-from-malefica .pt-bg { animation: ptCurtainIn 0.65s var(--ease-cinematic) forwards; }
+.pt-cover.pt-from-ursula   .pt-bg { animation: ptTideIn 0.65s var(--ease-cinematic) forwards; }
+.pt-cover.pt-from-scar     .pt-bg { animation: ptMoonIn 0.65s var(--ease-cinematic) forwards; }
+.pt-cover.pt-from-jafar    .pt-bg { animation: ptPortalIn 0.65s var(--ease-cinematic) forwards; }
+
+/* Apertura: forma del reino de DESTINO */
+.pt-reveal.pt-to-portada  .pt-bg { animation: ptFadeOut 0.8s ease forwards; }
+.pt-reveal.pt-to-malefica .pt-bg { animation: ptCurtainOut 0.8s var(--ease-cinematic) forwards; }
+.pt-reveal.pt-to-ursula   .pt-bg { animation: ptTideOut 0.8s var(--ease-cinematic) forwards; }
+.pt-reveal.pt-to-scar     .pt-bg { animation: ptMoonOut 0.8s var(--ease-cinematic) forwards; }
+.pt-reveal.pt-to-jafar    .pt-bg { animation: ptPortalOut 0.8s var(--ease-cinematic) forwards; }
+
+@keyframes ptFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ptFadeOut { from { opacity: 1; } to { opacity: 0; } }
+/* Telón de sombras (espinas) */
+@keyframes ptCurtainIn  { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ptCurtainOut { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(50% 0 50% 0); } }
+/* Marea (abismo) */
+@keyframes ptTideIn  { from { clip-path: circle(0% at 50% 110%); } to { clip-path: circle(150% at 50% 110%); } }
+@keyframes ptTideOut { from { clip-path: circle(150% at 50% -10%); } to { clip-path: circle(0% at 50% -10%); } }
+/* Luz lunar (sombras) */
+@keyframes ptMoonIn  { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ptMoonOut { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
+/* Portal dorado (deseo) */
+@keyframes ptPortalIn  { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes ptPortalOut { from { clip-path: circle(75% at 50% 50%); } to { clip-path: circle(0% at 50% 50%); } }

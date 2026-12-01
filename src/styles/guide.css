@@ -1,0 +1,75 @@
+/* =====================================================================
+   LA CORTE DE LAS SOMBRAS — GUÍA DE PRESENTACIÓN COMERCIAL
+   ---------------------------------------------------------------------
+   Estilos para las notas explicativas temporales.
+   Cuando `body.guide-hidden` o `body.guide-off` están presentes, todas
+   las etiquetas y paneles de la guía desaparecen sin alterar el diseño.
+   ===================================================================== */
+
+body.guide-hidden .guide-note,
+body.guide-hidden .guide-only,
+body.guide-hidden .dock-coach,
+body.guide-off .guide-note,
+body.guide-off .guide-only,
+body.guide-off .dock-coach {
+  display: none;
+}
+
+/* ─── Etiqueta editorial sobre tarjetas y secciones ─── */
+.guide-note {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-bottom: 16px; padding: 10px 14px;
+  border-left: 2px solid var(--u-accent);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+  text-align: left;
+}
+.guide-note--center {
+  max-width: 640px; margin: 0 auto 26px;
+  border-left: 0; border-top: 1px solid var(--u-border); border-bottom: 1px solid var(--u-border);
+  border-radius: 10px; text-align: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+}
+.guide-note--wide { margin-bottom: 22px; }
+
+.guide-note__label {
+  display: inline-flex; align-items: center; justify-content: inherit; gap: 6px;
+  font-family: var(--font-display); font-size: 0.58rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--u-accent);
+}
+.guide-note--center .guide-note__label { justify-content: center; }
+.guide-note__mark { font-size: 0.72rem; }
+.guide-note__text {
+  font-family: var(--font-elegante); font-style: italic; font-size: 1.04rem;
+  line-height: 1.42; color: var(--u-text); opacity: 0.92;
+}
+
+/* ─── Tarjeta de 3 pasos en el vestíbulo ─── */
+.guide-steps {
+  max-width: 980px; margin: 0 auto 28px; padding: 20px 22px;
+  border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 16px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.06), rgba(8, 8, 14, 0.7));
+}
+.guide-steps__label {
+  text-align: center; font-family: var(--font-display); font-size: 0.64rem;
+  letter-spacing: 0.28em; text-transform: uppercase; color: #FDE68A; margin-bottom: 14px;
+}
+.guide-steps__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.guide-step {
+  padding: 12px 14px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.guide-step__num {
+  display: inline-block; font-family: var(--font-editorial); font-size: 0.9rem;
+  color: #D4AF37; margin-bottom: 4px;
+}
+.guide-step__title {
+  font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #fff; margin-bottom: 4px;
+}
+.guide-step__text { font-size: 0.86rem; color: rgba(248, 246, 240, 0.74); line-height: 1.45; }
+
+@media (max-width: 760px) {
+  .guide-steps__grid { grid-template-columns: 1fr; gap: 10px; }
+  .guide-steps { padding: 16px; }
+}

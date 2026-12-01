@@ -1,0 +1,267 @@
+/* =====================================================================
+   LA CORTE DE LAS SOMBRAS — UNIVERSOS Y MARCOS PROPIOS
+   ===================================================================== */
+
+.realm { position: relative; }
+
+/* ─── Entrada de cada reino ─── */
+.realm-hero {
+  position: relative;
+  min-height: 90svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  max-width: 900px; margin: 0 auto; padding: 54px 20px 76px;
+  text-align: center;
+}
+.realm-hero--scenic {
+  max-width: none;
+  width: 100%;
+  min-height: 92svh;
+  overflow: hidden;
+  padding: 64px 20px 84px;
+}
+.realm-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.realm-hero__img,
+.realm-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.88;
+}
+.realm-hero__img {
+  animation: heroSceneZoom 24s ease-in-out infinite alternate;
+}
+@keyframes heroSceneZoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.05); }
+}
+.realm-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 45%, rgba(4, 6, 12, 0.38) 0%, rgba(4, 6, 12, 0.72) 100%),
+    linear-gradient(180deg, rgba(4, 6, 12, 0.45) 0%, rgba(4, 6, 12, 0.25) 45%, var(--u-bg) 100%);
+}
+.realm-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.realm-hero__seal {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 0 22px var(--u-glow));
+}
+.realm-hero__seal .seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.realm-hero__art { width: 100%; max-width: 520px; margin: 0 auto 22px; }
+.realm-hero__art .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawLine 2s var(--ease-cinematic) forwards; }
+.realm-hero__art .draw--late { animation-delay: 0.35s; }
+
+.realm-hero__order {
+  font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.34em;
+  text-transform: uppercase; color: var(--u-accent); margin-bottom: 10px;
+}
+.realm-hero__title {
+  font-family: var(--font-title); font-weight: 700;
+  font-size: clamp(2.1rem, 5.8vw, 4rem); line-height: 1.08; color: var(--u-text);
+  text-shadow: 0 0 40px var(--u-glow);
+}
+.realm-hero__subtitle {
+  font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--u-primary); margin-top: 12px;
+}
+.realm-hero__intro {
+  max-width: 640px; margin-top: 18px;
+  font-family: var(--font-elegante); font-style: italic;
+  font-size: clamp(1.14rem, 2.4vw, 1.44rem); line-height: 1.45; color: var(--u-text-dim);
+}
+.realm-hero__index {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin: 26px 0 22px;
+}
+.realm-chip {
+  min-height: 44px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--u-border); background: rgba(255,255,255,0.035);
+  font-family: var(--font-display); font-size: 0.66rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--u-text); cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.realm-chip:hover { border-color: var(--u-accent); background: rgba(255,255,255,0.08); box-shadow: 0 0 18px var(--u-glow); transform: translateY(-2px); }
+
+.realm-hero__cue {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  width: 34px; height: 42px; display: grid; place-items: center;
+  background: transparent; border: 0; cursor: pointer;
+}
+.realm-hero__cue span {
+  width: 1px; height: 28px;
+  background: linear-gradient(180deg, var(--u-accent), transparent);
+  animation: cuePulse 2s ease-in-out infinite;
+}
+
+/* ─── Secciones de contenido ─── */
+.realm-section { max-width: 1180px; margin: 0 auto; padding: 48px 20px; }
+
+/* ─── Tarjetas y marcos propios por reino ─── */
+.cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+.event-card {
+  position: relative;
+  padding: 34px 28px 30px;
+  border: 1px solid var(--u-border);
+  background: linear-gradient(165deg, rgba(255,255,255,0.05), rgba(4,5,10,0.84));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.56);
+  transition: border-color 0.3s, box-shadow 0.4s, opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic);
+}
+.event-card:hover { border-color: var(--u-accent); box-shadow: 0 22px 54px rgba(0,0,0,0.7), 0 0 28px var(--u-glow); }
+.event-card--full { grid-column: span 2; }
+
+/* Esquinas SVG que se dibujan progresivamente */
+.card-corner-wrap {
+  position: absolute; width: 48px; height: 48px; pointer-events: none; z-index: 1; opacity: 0.85;
+}
+.card-corner-wrap--tl { top: 8px; left: 8px; }
+.card-corner-wrap--tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.card-corner-wrap--bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.card-corner-wrap--br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+.card-corner path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease-cinematic); }
+.event-card.is-visible .card-corner path,
+.reveal-ready .event-card.is-visible .card-corner path { stroke-dashoffset: 0; }
+.card-corner .corner-spike { opacity: 0; transition: opacity 0.5s 0.7s; }
+.event-card.is-visible .card-corner .corner-spike { opacity: 0.85; }
+
+.card-inner { position: relative; z-index: 2; }
+.card-crest { display: block; width: 150px; margin: 0 auto 14px; }
+.card-crest .crest-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease-cinematic); }
+.event-card.is-visible .card-crest .crest-draw { stroke-dashoffset: 0; }
+
+/* Diferenciación real entre los cuatro reinos */
+.realm--malefica .event-card {
+  border-radius: 20px 2px 20px 2px;
+  background: linear-gradient(165deg, rgba(16,185,129,0.08), rgba(45,20,76,0.12) 45%, rgba(4,8,6,0.88));
+  box-shadow: inset 0 0 30px rgba(16,185,129,0.08), 0 18px 44px rgba(0,0,0,0.65);
+}
+.realm--ursula .event-card {
+  border-radius: 26px;
+  background: linear-gradient(170deg, rgba(45,212,191,0.07), rgba(91,33,182,0.12) 48%, rgba(3,5,26,0.88));
+  box-shadow: inset 0 0 36px rgba(45,212,191,0.08), 0 18px 44px rgba(2,3,16,0.75);
+}
+.realm--scar .event-card {
+  border-radius: 6px;
+  border-style: double; border-width: 3px;
+  background: linear-gradient(165deg, rgba(34,197,94,0.08), rgba(22,101,52,0.1) 50%, rgba(4,8,5,0.9));
+  box-shadow: inset 0 0 28px rgba(34,197,94,0.09), 0 18px 44px rgba(0,0,0,0.68);
+}
+.realm--jafar .event-card {
+  border-radius: 24px 24px 4px 4px;
+  background: linear-gradient(165deg, rgba(212,175,55,0.09), rgba(159,18,57,0.12) 46%, rgba(9,3,6,0.9));
+  box-shadow: inset 0 0 30px rgba(212,175,55,0.1), 0 18px 44px rgba(0,0,0,0.72);
+}
+
+.card-kicker {
+  font-family: var(--font-display); font-size: 0.64rem; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--u-accent); margin-bottom: 6px;
+}
+.card-title { font-family: var(--font-title); font-size: 1.5rem; font-weight: 600; color: var(--u-text); margin-bottom: 10px; }
+.card-highlight { font-family: var(--font-elegante); font-style: italic; font-size: 1.24rem; color: var(--u-primary); margin-bottom: 10px; }
+.card-name { font-family: var(--font-title); font-size: clamp(1.35rem, 3vw, 2rem); color: #fff; margin: 4px 0 12px; }
+.card-text { font-size: 0.94rem; color: var(--u-text-dim); line-height: 1.65; }
+
+.card-meta-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+.card-meta-list li {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 12px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03); border-left: 2px solid var(--u-border);
+}
+.card-meta-list span { font-family: var(--font-display); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--u-accent); }
+.card-meta-list strong { font-weight: 500; font-size: 0.95rem; color: var(--u-text); }
+
+.card-map-demo {
+  display: inline-block; margin-top: 14px; padding: 8px 14px; border-radius: 999px;
+  border: 1px dashed var(--u-border); font-family: var(--font-display); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--u-text-dim);
+}
+
+/* ─── Itinerario ─── */
+.itinerary-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.itinerary-item {
+  display: grid; grid-template-columns: 56px 14px 1fr; align-items: start; gap: 12px;
+  padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03);
+}
+.itinerary-time { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--u-accent); padding-top: 2px; }
+.itinerary-dot {
+  width: 8px; height: 8px; margin-top: 6px; border-radius: 50%;
+  background: var(--u-primary); box-shadow: 0 0 10px var(--u-glow);
+}
+.itinerary-title { font-family: var(--font-display); font-size: 0.86rem; color: var(--u-text); }
+.itinerary-detail { font-size: 0.84rem; color: var(--u-text-dim); }
+
+/* ─── Pacto / Contrato / Sello de Confirmación ─── */
+.pact {
+  padding: 36px 32px; border: 1px solid var(--u-border); border-radius: 20px;
+  background: linear-gradient(170deg, rgba(255,255,255,0.05), rgba(3,4,9,0.88));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 36px var(--u-glow);
+}
+.realm--ursula .pact { border-radius: 28px; }
+.realm--scar   .pact { border-style: double; border-width: 3px; border-radius: 8px; }
+.realm--jafar  .pact { border-radius: 26px 26px 6px 6px; }
+
+.pact__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: start; }
+.pact__seal { display: block; width: 64px; height: 64px; margin-bottom: 14px; }
+.pact__text { font-family: var(--font-elegante); font-size: 1.2rem; line-height: 1.5; color: var(--u-text); margin-bottom: 18px; }
+
+/* ─── Continuar hacia otro reino ─── */
+.realm-continue { padding-bottom: 30px; }
+.continue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.continue-card {
+  display: flex; align-items: center; gap: 14px; padding: 18px; text-align: left;
+  border-radius: 14px; border: 1px solid var(--u-border);
+  background: rgba(255, 255, 255, 0.03); cursor: pointer;
+  transition: transform 0.35s var(--ease-cinematic), border-color 0.3s, box-shadow 0.35s;
+}
+.continue-card:hover { transform: translateY(-4px); border-color: var(--u-accent); box-shadow: 0 14px 32px rgba(0,0,0,0.55), 0 0 22px var(--u-glow); }
+.continue-card__emblem { width: 42px; height: 42px; flex-shrink: 0; }
+.continue-card__copy { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.continue-card__order { font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--u-accent); }
+.continue-card__title { font-family: var(--font-editorial); font-size: 1.05rem; color: var(--u-text); }
+.continue-card__arrow { color: var(--u-accent); transition: transform 0.3s; }
+.continue-card:hover .continue-card__arrow { transform: translateX(4px); }
+.continue-home { text-align: center; margin-top: 26px; }
+.realm-footer { max-width: 720px; margin: 20px auto 0; }
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .event-card--full { grid-column: span 1; }
+  .pact__grid { grid-template-columns: 1fr; gap: 22px; }
+  .continue-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .realm-hero { min-height: 82svh; padding: 34px 16px 64px; }
+  .realm-hero--scenic { min-height: 86svh; padding: 40px 14px 72px; }
+  .realm-hero__seal { width: 70px; height: 70px; margin-bottom: 12px; }
+  .realm-hero__order { font-size: 0.62rem; letter-spacing: 0.16em; }
+  .realm-hero__title { font-size: clamp(1.5rem, 6.6vw, 2.2rem); }
+  .realm-hero__subtitle { font-size: 0.68rem; letter-spacing: 0.15em; }
+  .realm-hero__intro { font-size: 1.05rem; }
+  .realm-section { padding: 34px 14px; }
+  .event-card { padding: 28px 18px 24px; }
+  .card-corner-wrap { width: 38px; height: 38px; }
+  .pact { padding: 24px 16px; }
+  .itinerary-item { grid-template-columns: 48px 10px 1fr; gap: 10px; }
+}

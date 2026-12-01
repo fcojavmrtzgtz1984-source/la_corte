@@ -1,0 +1,182 @@
+/**
+ * LA CORTE DE LAS SOMBRAS — MOTOR DE PARTÍCULAS AMBIENTALES
+ * =========================================================
+ * Un único lienzo del tamaño de la ventana (no del documento).
+ * Se pausa cuando la pestaña no está visible, reduce densidad en
+ * móviles y se desactiva con prefers-reduced-motion.
+ */
+(function (CS) {
+  var raf = null;
+  var state = null;
+
+  document.addEventListener("visibilitychange", function () {
+    if (!state) return;
+    if (document.hidden) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+    } else if (!raf) {
+      raf = requestAnimationFrame(state.frame);
+    }
+  });
+
+  CS.stopParticles = function () {
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    if (state) {
+      window.removeEventListener("resize", state.resize);
+      state = null;
+    }
+    var c = document.getElementById("particles-canvas");
+    if (c) {
+      var x = c.getContext("2d");
+      if (x) x.clearRect(0, 0, c.width, c.height);
+    }
+  };
+
+  CS.startParticles = function (canvas, config) {
+    CS.stopParticles();
+    if (!canvas || !config) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var w = 0, h = 0;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    var type = config.tipo;
+    var colors = config.colores;
+    var mobile = window.innerWidth < 768;
+    var count = mobile ? Math.max(10, Math.round(config.cantidad * 0.5)) : config.cantidad;
+
+    function pick() { return colors[Math.floor(Math.random() * colors.length)]; }
+
+    function spawn(initial) {
+      var p = {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : h + 20,
+        color: pick(),
+        ph: Math.random() * Math.PI * 2,
+        a: 0.3 + Math.random() * 0.5,
+      };
+      if (type === "burbujas-abismo") {
+        p.r = 1.5 + Math.random() * 4.2;
+        p.vy = -(0.3 + Math.random() * 0.75);
+        p.vx = 0;
+        p.wob = 0.35;
+      } else if (type === "hojas-lunares") {
+        p.leaf = Math.random() < 0.55;
+        if (p.leaf) {
+          p.r = 3 + Math.random() * 4;
+          p.vx = 0.35 + Math.random() * 0.65;
+          p.vy = 0.12 + Math.random() * 0.35;
+          p.rot = Math.random() * Math.PI * 2;
+          p.vr = (Math.random() - 0.5) * 0.04;
+          if (!initial) { p.x = -20; p.y = Math.random() * h * 0.8; }
+        } else {
+          p.r = 1 + Math.random() * 1.6;
+          p.vx = (Math.random() - 0.5) * 0.25;
+          p.vy = (Math.random() - 0.5) * 0.2;
+          if (!initial) p.y = Math.random() * h;
+        }
+        p.wob = 0.12;
+      } else if (type === "humo-dorado") {
+        p.r = 0.8 + Math.random() * 2;
+        p.vy = -(0.15 + Math.random() * 0.45);
+        p.vx = (Math.random() - 0.5) * 0.2;
+        p.star = Math.random() < 0.28;
+        p.wob = 0.12;
+      } else if (type === "espinas-luz") {
+        p.r = 1 + Math.random() * 2.2;
+        p.vy = -(0.08 + Math.random() * 0.3);
+        p.vx = (Math.random() - 0.5) * 0.25;
+        p.wob = 0.15;
+      } else {
+        p.r = 0.8 + Math.random() * 1.8;
+        p.vy = -(0.05 + Math.random() * 0.22);
+        p.vx = (Math.random() - 0.5) * 0.15;
+        p.wob = 0.1;
+      }
+      return p;
+    }
+
+    var ps = [];
+    for (var i = 0; i < count; i++) ps.push(spawn(true));
+
+    function drawGlow(p, flick) {
+      ctx.globalAlpha = p.a * 0.22 * flick;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = p.a * flick;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i];
+        p.ph += 0.02;
+        p.x += p.vx + Math.sin(p.ph) * p.wob;
+        p.y += p.vy;
+
+        if (p.leaf && (p.x > w + 30 || p.y > h + 30)) { ps[i] = spawn(false); continue; }
+        if (p.y < -30) { ps[i] = spawn(false); continue; }
+        if (p.y > h + 30) p.y = -20;
+        if (p.x < -30) p.x = w + 20;
+        if (p.x > w + 30) p.x = -20;
+
+        var flick = 0.65 + 0.35 * Math.sin(p.ph * 1.6);
+
+        if (type === "burbujas-abismo") {
+          ctx.globalAlpha = p.a;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = p.a * 0.8;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.arc(p.x - p.r * 0.35, p.y - p.r * 0.35, Math.max(0.6, p.r * 0.22), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.leaf) {
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = p.a;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r * 1.9, p.r * 0.7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (p.star) {
+          var s = p.r * 3 * flick;
+          ctx.globalAlpha = p.a * flick;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x - s, p.y); ctx.lineTo(p.x + s, p.y);
+          ctx.moveTo(p.x, p.y - s); ctx.lineTo(p.x, p.y + s);
+          ctx.stroke();
+        } else {
+          drawGlow(p, flick);
+        }
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    }
+
+    state = { frame: frame, resize: resize };
+    raf = requestAnimationFrame(frame);
+  };
+})(window.CS = window.CS || {});
