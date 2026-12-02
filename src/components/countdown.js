@@ -23,17 +23,31 @@
 
   CS.renderCountdownHTML = function (title, realmId) {
     var f = CS.EVENT_CONFIG.fechaObjetivo;
+    var corner = CS.getCardCornerSVG(realmId);
     function box(key, label) {
-      return '<div class="countdown-box"><span class="countdown-value" data-cd="' + key + '">--</span><span class="countdown-label">' + label + "</span></div>";
+      return (
+        '<div class="countdown-box">' +
+          '<span class="countdown-value" data-cd="' + key + '">--</span>' +
+          '<span class="countdown-sep" aria-hidden="true"></span>' +
+          '<span class="countdown-label">' + label + "</span>" +
+        "</div>"
+      );
     }
     return (
       '<div class="countdown-block reveal" aria-label="Cuenta regresiva para la celebración">' +
-        CS.renderGuideNote("countdown", realmId, "guide-note--center") +
-        '<p class="countdown-eyebrow">' + title + "</p>" +
-        '<div class="countdown-grid" data-countdown-grid>' +
-          box("dias", "Días") + box("horas", "Horas") + box("minutos", "Minutos") + box("segundos", "Segundos") +
+        '<span class="card-corner-wrap card-corner-wrap--tl" aria-hidden="true">' + corner + "</span>" +
+        '<span class="card-corner-wrap card-corner-wrap--tr" aria-hidden="true">' + corner + "</span>" +
+        '<span class="card-corner-wrap card-corner-wrap--bl" aria-hidden="true">' + corner + "</span>" +
+        '<span class="card-corner-wrap card-corner-wrap--br" aria-hidden="true">' + corner + "</span>" +
+        '<div class="countdown-inner">' +
+          '<span class="card-crest" aria-hidden="true">' + CS.getCardCrestSVG(realmId) + "</span>" +
+          CS.renderGuideNote("countdown", realmId, "guide-note--center") +
+          '<p class="countdown-eyebrow">' + title + "</p>" +
+          '<div class="countdown-grid" data-countdown-grid>' +
+            box("dias", "Días") + box("horas", "Horas") + box("minutos", "Minutos") + box("segundos", "Segundos") +
+          "</div>" +
+          '<p class="countdown-meta">' + f.diaSemana + " " + f.fechaLegible + " · " + f.horaLegible + " · Hora del centro de México</p>" +
         "</div>" +
-        '<p class="countdown-meta">' + f.diaSemana + " " + f.fechaLegible + " · " + f.horaLegible + " · Hora del centro de México</p>" +
       "</div>"
     );
   };

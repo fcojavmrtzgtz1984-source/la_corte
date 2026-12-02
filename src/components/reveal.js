@@ -22,6 +22,18 @@
     }
 
     document.documentElement.classList.add("reveal-ready");
+    function revealVisible() {
+      var vh = window.innerHeight || 900;
+      els.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.05) {
+          el.classList.add("is-visible");
+          if (observer) observer.unobserve(el);
+        }
+      });
+    }
+
     observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -31,9 +43,11 @@
           }
         });
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.04 }
     );
     els.forEach(function (el) { observer.observe(el); });
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    requestAnimationFrame(revealVisible);
   };
 
   /** Botones con data-scroll-to="id" desplazan suavemente (sin tocar el hash del router). */

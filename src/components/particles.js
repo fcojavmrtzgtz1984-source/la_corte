@@ -1,9 +1,8 @@
 /**
- * LA CORTE DE LAS SOMBRAS — MOTOR DE PARTÍCULAS AMBIENTALES
+ * LA CORTE DE LAS SOMBRAS — MOTOR DE PARTÍCULAS MULTICAPA
  * =========================================================
- * Un único lienzo del tamaño de la ventana (no del documento).
- * Se pausa cuando la pestaña no está visible, reduce densidad en
- * móviles y se desactiva con prefers-reduced-motion.
+ * Tres planos de profundidad (lejano lento, medio orgánico, cercano suave),
+ * con variación de brillo, tamaño y deriva; optimizado para móvil.
  */
 (function (CS) {
   var raf = null;
@@ -58,48 +57,54 @@
     function pick() { return colors[Math.floor(Math.random() * colors.length)]; }
 
     function spawn(initial) {
+      // Profundidad: 0 = lejano, 1 = medio, 2 = cercano
+      var depth = Math.random() < 0.45 ? 0 : (Math.random() < 0.72 ? 1 : 2);
+      var depthScale = depth === 0 ? 0.55 : (depth === 1 ? 1.0 : 1.55);
       var p = {
+        depth: depth,
         x: Math.random() * w,
         y: initial ? Math.random() * h : h + 20,
         color: pick(),
         ph: Math.random() * Math.PI * 2,
-        a: 0.3 + Math.random() * 0.5,
+        phSpeed: 0.012 + Math.random() * 0.022,
+        a: (depth === 0 ? 0.18 : (depth === 1 ? 0.36 : 0.48)) + Math.random() * 0.28,
       };
       if (type === "burbujas-abismo") {
-        p.r = 1.5 + Math.random() * 4.2;
-        p.vy = -(0.3 + Math.random() * 0.75);
-        p.vx = 0;
-        p.wob = 0.35;
+        p.r = (1.2 + Math.random() * 3.2) * depthScale;
+        p.vy = -(0.22 + Math.random() * 0.55) * depthScale;
+        p.vx = (Math.random() - 0.5) * 0.18;
+        p.wob = 0.28 * depthScale;
       } else if (type === "hojas-lunares") {
-        p.leaf = Math.random() < 0.55;
+        p.leaf = Math.random() < 0.5;
         if (p.leaf) {
-          p.r = 3 + Math.random() * 4;
-          p.vx = 0.35 + Math.random() * 0.65;
-          p.vy = 0.12 + Math.random() * 0.35;
+          p.r = (2.4 + Math.random() * 3.2) * depthScale;
+          p.vx = (0.25 + Math.random() * 0.5) * depthScale;
+          p.vy = (0.08 + Math.random() * 0.28) * depthScale;
           p.rot = Math.random() * Math.PI * 2;
-          p.vr = (Math.random() - 0.5) * 0.04;
-          if (!initial) { p.x = -20; p.y = Math.random() * h * 0.8; }
+          p.vr = (Math.random() - 0.5) * 0.035;
+          if (!initial) { p.x = -20; p.y = Math.random() * h * 0.85; }
         } else {
-          p.r = 1 + Math.random() * 1.6;
-          p.vx = (Math.random() - 0.5) * 0.25;
-          p.vy = (Math.random() - 0.5) * 0.2;
+          p.r = (0.9 + Math.random() * 1.4) * depthScale;
+          p.vx = (Math.random() - 0.5) * 0.22;
+          p.vy = (Math.random() - 0.5) * 0.18;
           if (!initial) p.y = Math.random() * h;
         }
         p.wob = 0.12;
       } else if (type === "humo-dorado") {
-        p.r = 0.8 + Math.random() * 2;
-        p.vy = -(0.15 + Math.random() * 0.45);
-        p.vx = (Math.random() - 0.5) * 0.2;
-        p.star = Math.random() < 0.28;
-        p.wob = 0.12;
+        p.r = (0.8 + Math.random() * 1.7) * depthScale;
+        p.vy = -(0.12 + Math.random() * 0.38) * depthScale;
+        p.vx = (Math.random() - 0.5) * 0.18;
+        p.star = depth >= 1 && Math.random() < 0.26;
+        p.wob = 0.14;
       } else if (type === "espinas-luz") {
-        p.r = 1 + Math.random() * 2.2;
-        p.vy = -(0.08 + Math.random() * 0.3);
-        p.vx = (Math.random() - 0.5) * 0.25;
-        p.wob = 0.15;
+        // Esporas y motas de polvo iluminadas del bosque nocturno
+        p.r = (0.85 + Math.random() * 1.6) * depthScale;
+        p.vy = -(0.06 + Math.random() * 0.24) * depthScale;
+        p.vx = (Math.random() - 0.5) * 0.24 * depthScale;
+        p.wob = 0.18 * depthScale;
       } else {
-        p.r = 0.8 + Math.random() * 1.8;
-        p.vy = -(0.05 + Math.random() * 0.22);
+        p.r = (0.75 + Math.random() * 1.5) * depthScale;
+        p.vy = -(0.05 + Math.random() * 0.2) * depthScale;
         p.vx = (Math.random() - 0.5) * 0.15;
         p.wob = 0.1;
       }
@@ -110,11 +115,11 @@
     for (var i = 0; i < count; i++) ps.push(spawn(true));
 
     function drawGlow(p, flick) {
-      if (!mobile) {
-        ctx.globalAlpha = p.a * 0.22 * flick;
+      if (!mobile && p.depth >= 1) {
+        ctx.globalAlpha = p.a * (p.depth === 2 ? 0.18 : 0.24) * flick;
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * (p.depth === 2 ? 3.8 : 2.8), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = p.a * flick;
@@ -131,9 +136,10 @@
       }
       lastFrame = now || 0;
       ctx.clearRect(0, 0, w, h);
+
       for (var i = 0; i < ps.length; i++) {
         var p = ps[i];
-        p.ph += 0.02;
+        p.ph += p.phSpeed;
         p.x += p.vx + Math.sin(p.ph) * p.wob;
         p.y += p.vy;
 
@@ -143,20 +149,22 @@
         if (p.x < -30) p.x = w + 20;
         if (p.x > w + 30) p.x = -20;
 
-        var flick = 0.65 + 0.35 * Math.sin(p.ph * 1.6);
+        var flick = 0.55 + 0.45 * Math.sin(p.ph * 1.5);
 
         if (type === "burbujas-abismo") {
           ctx.globalAlpha = p.a;
           ctx.strokeStyle = p.color;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = p.depth === 0 ? 0.7 : 1.1;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.globalAlpha = p.a * 0.8;
-          ctx.fillStyle = "#FFFFFF";
-          ctx.beginPath();
-          ctx.arc(p.x - p.r * 0.35, p.y - p.r * 0.35, Math.max(0.6, p.r * 0.22), 0, Math.PI * 2);
-          ctx.fill();
+          if (p.depth >= 1) {
+            ctx.globalAlpha = p.a * 0.75;
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
+            ctx.arc(p.x - p.r * 0.35, p.y - p.r * 0.35, Math.max(0.6, p.r * 0.2), 0, Math.PI * 2);
+            ctx.fill();
+          }
         } else if (p.leaf) {
           p.rot += p.vr;
           ctx.save();
@@ -169,7 +177,7 @@
           ctx.fill();
           ctx.restore();
         } else if (p.star) {
-          var s = p.r * 3 * flick;
+          var s = p.r * 2.8 * flick;
           ctx.globalAlpha = p.a * flick;
           ctx.strokeStyle = p.color;
           ctx.lineWidth = 1;

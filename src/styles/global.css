@@ -232,37 +232,64 @@ fieldset { border: 0; min-width: 0; }
 }
 .realm-heading__crest { display: block; width: 150px; margin: 14px auto 0; }
 
-/* ─── Contador ─── */
+/* ─── Contador (Placas ceremoniales con relieve) ─── */
 .countdown-block {
-  position: relative; max-width: 880px; margin: 0 auto 48px;
-  padding: 30px 26px 24px; text-align: center;
+  position: relative; max-width: 900px; margin: 0 auto 52px;
+  padding: 34px 30px 28px; text-align: center;
   border: 1px solid var(--u-border); border-radius: 18px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.5));
-  box-shadow: 0 24px 50px rgba(0,0,0,0.5);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,255,255,0.06), transparent 65%),
+    linear-gradient(175deg, rgba(22, 26, 24, 0.72), rgba(5, 7, 8, 0.92));
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 42px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
 }
+.countdown-block::before {
+  content: ""; position: absolute; inset: 10px; pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px;
+}
+.countdown-inner { position: relative; z-index: 2; }
 .countdown-block .guide-note { margin-bottom: 20px; }
 .countdown-eyebrow {
   font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.3em;
-  text-transform: uppercase; color: var(--u-accent); margin-bottom: 18px;
+  text-transform: uppercase; color: var(--u-accent); margin-bottom: 20px;
 }
-.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .countdown-box {
+  position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 18px 8px; border: 1px solid var(--u-border); border-radius: 12px;
-  background: rgba(0, 0, 0, 0.35);
+  padding: 22px 10px 18px;
+  border: 1px solid var(--u-border); border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.68) 100%);
+  box-shadow:
+    inset 0 3px 14px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.countdown-box::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04); pointer-events: none;
 }
 .countdown-value {
-  font-family: var(--font-editorial); font-size: clamp(1.6rem, 4.6vw, 2.9rem);
-  line-height: 1.05; color: var(--u-text); text-shadow: 0 0 22px var(--u-glow);
+  font-family: var(--font-editorial); font-size: clamp(1.7rem, 4.6vw, 3rem);
+  line-height: 1.05; color: var(--u-text); text-shadow: 0 2px 18px var(--u-glow);
   font-variant-numeric: tabular-nums;
 }
+.countdown-sep {
+  width: 24px; height: 1px; margin: 8px 0 6px;
+  background: linear-gradient(90deg, transparent, var(--u-accent), transparent);
+  opacity: 0.55;
+}
 .countdown-label {
-  font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--u-text-dim); margin-top: 6px;
+  font-family: var(--font-display); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--u-text-dim);
 }
 .countdown-meta {
   font-family: var(--font-elegante); font-style: italic; font-size: 1.02rem;
-  color: var(--u-text-dim); margin-top: 16px;
+  color: var(--u-text-dim); margin-top: 18px;
 }
 
 /* ─── Formulario RSVP ─── */
