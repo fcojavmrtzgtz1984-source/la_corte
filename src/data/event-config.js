@@ -30,6 +30,8 @@
       iniciales: "V·B",
       edad: 18,
       // Nombres confirmados de los padres (padrinos siguen pendientes en null)
+      madre: "Penelope Jacobo Peralta",
+      padre: "Tony Hernández Tello",
       padres: "Penelope Jacobo Peralta & Tony Hernández Tello",
       padrinos: null,
     },

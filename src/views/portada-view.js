@@ -97,7 +97,9 @@
 
         '<footer class="lobby-footer reveal">' +
           '<p class="lobby-footer__quote">“' + c.citaPortada + '”</p>' +
-          (q.padres ? '<p class="lobby-footer__sign">' + q.padres + "</p>" : "") +
+          (q.madre || q.padre
+            ? '<p class="lobby-footer__sign">' + [q.madre, q.padre].filter(Boolean).join(" &nbsp;✦&nbsp; ") + "</p>"
+            : (q.padres ? '<p class="lobby-footer__sign">' + q.padres + "</p>" : "")) +
           CS.renderStudioCreditHTML() +
         "</footer>" +
       "</div>";

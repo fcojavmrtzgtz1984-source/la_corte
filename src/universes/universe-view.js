@@ -55,7 +55,9 @@
     }).join("");
 
     var familyRows = [];
-    if (q.padres) familyRows.push(["Sus padres", q.padres]);
+    if (q.madre) familyRows.push(["Su madre", q.madre]);
+    if (q.padre) familyRows.push(["Su padre", q.padre]);
+    if (!q.madre && !q.padre && q.padres) familyRows.push(["Sus padres", q.padres]);
     if (q.padrinos) familyRows.push(["Sus padrinos", q.padrinos]);
 
     var cards = [
