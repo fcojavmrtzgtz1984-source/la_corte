@@ -112,10 +112,18 @@
     ].join("");
 
     var others = CS.UNIVERSES.filter(function (x) { return x.id !== u.id; }).map(function (x) {
+      var xCorner = CS.getCardCornerSVG(x.id);
       return (
-        '<button type="button" class="continue-card" data-universe="' + x.id + '" data-nav-universe="' + x.id + '">' +
+        '<button type="button" class="continue-card continue-card--' + x.id + '" data-universe="' + x.id + '" data-nav-universe="' + x.id + '">' +
+          '<span class="continue-card__corner continue-card__corner--tl" aria-hidden="true">' + xCorner + "</span>" +
+          '<span class="continue-card__corner continue-card__corner--tr" aria-hidden="true">' + xCorner + "</span>" +
+          '<span class="continue-card__edge" aria-hidden="true"></span>' +
           '<span class="continue-card__emblem" aria-hidden="true">' + CS.getSealHTML(x) + "</span>" +
-          '<span class="continue-card__copy"><span class="continue-card__order">Reino ' + x.orden + '</span><span class="continue-card__title">' + x.titulo + "</span></span>" +
+          '<span class="continue-card__copy">' +
+            '<span class="continue-card__order">Reino ' + x.orden + "</span>" +
+            '<span class="continue-card__title">' + x.titulo + "</span>" +
+            '<span class="continue-card__amb">' + x.ambientacion + "</span>" +
+          "</span>" +
           '<span class="continue-card__arrow" aria-hidden="true">→</span>' +
         "</button>"
       );
@@ -207,15 +215,28 @@
           CS.renderGalleryGridHTML() +
         "</section>" +
 
-        // 5. Continuar
+        // 5. Continuar (Altar ceremonial de portales)
         '<section class="realm-section realm-continue" aria-labelledby="cont-title">' +
-          '<header class="realm-heading reveal">' +
-            '<p class="realm-heading__eyebrow">Los cuatro reinos</p>' +
-            '<h2 class="realm-heading__title" id="cont-title">' + u.textos.continuar + "</h2>" +
-          "</header>" +
-          CS.renderGuideNote("continuar", u.id, "guide-note--center reveal") +
-          '<div class="continue-grid reveal">' + others + "</div>" +
-          '<div class="continue-home reveal"><button type="button" class="btn-ghost" data-nav-home>← Volver al vestíbulo</button></div>' +
+          '<div class="continue-altar reveal">' +
+            '<span class="card-corner-wrap card-corner-wrap--tl" aria-hidden="true">' + CS.getCardCornerSVG(u.id) + "</span>" +
+            '<span class="card-corner-wrap card-corner-wrap--tr" aria-hidden="true">' + CS.getCardCornerSVG(u.id) + "</span>" +
+            '<span class="card-corner-wrap card-corner-wrap--bl" aria-hidden="true">' + CS.getCardCornerSVG(u.id) + "</span>" +
+            '<span class="card-corner-wrap card-corner-wrap--br" aria-hidden="true">' + CS.getCardCornerSVG(u.id) + "</span>" +
+            '<div class="continue-altar__frieze" aria-hidden="true">' +
+              '<span class="continue-altar__line"></span>' +
+              '<span class="continue-altar__medallion">' + CS.getSealHTML(u) + "</span>" +
+              '<span class="continue-altar__line"></span>' +
+            "</div>" +
+            '<header class="realm-heading">' +
+              '<p class="realm-heading__eyebrow">Los cuatro reinos</p>' +
+              '<h2 class="realm-heading__title" id="cont-title">' + u.textos.continuar + "</h2>" +
+            "</header>" +
+            CS.renderGuideNote("continuar", u.id, "guide-note--center") +
+            '<div class="continue-grid">' + others + "</div>" +
+            '<div class="continue-plinth">' +
+              '<button type="button" class="btn-ghost" data-nav-home>← Volver al vestíbulo</button>' +
+            "</div>" +
+          "</div>" +
           '<footer class="realm-footer reveal">' + CS.renderStudioCreditHTML() + "</footer>" +
         "</section>" +
       "</div>";

@@ -132,7 +132,28 @@
     );
   }
 
-  /* ── Reino IV: Jafar / El Deseo Prohibido (Palacio oriental) ── */
+  /* ── Reino IV: Jafar / El Deseo Prohibido (Palacio persa monumental) ── */
+  function persianArchStageSVG() {
+    return (
+      '<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        // Columnas monumentales laterales con capiteles dorados
+        '<rect x="0" y="0" width="96" height="900" fill="#0B0307" fill-opacity="0.88"/>' +
+        '<rect x="96" y="0" width="12" height="900" fill="#D4AF37" fill-opacity="0.16"/>' +
+        '<rect x="1344" y="0" width="96" height="900" fill="#0B0307" fill-opacity="0.88"/>' +
+        '<rect x="1332" y="0" width="12" height="900" fill="#D4AF37" fill-opacity="0.16"/>' +
+        // Arcos apuntados persas de gran escala en el plano medio
+        '<path d="M108 900V290Q108 135 280 75Q452 135 452 290V900H412V310Q412 180 280 128Q148 180 148 310V900Z" fill="#0D0308" fill-opacity="0.72" stroke="#D4AF37" stroke-opacity="0.3"/>' +
+        '<path d="M988 900V290Q988 135 1160 75Q1332 135 1332 290V900H1292V310Q1292 180 1160 128Q1028 180 1028 310V900Z" fill="#0D0308" fill-opacity="0.72" stroke="#D4AF37" stroke-opacity="0.3"/>' +
+        // Gran arco central elevado
+        '<path d="M440 240Q720 -20 1000 240" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="2"/>' +
+        '<path d="M475 275Q720 30 965 275" stroke="#F59E0B" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="6 6"/>' +
+        // Balaustrada y zócalo inferior tallado
+        '<rect x="0" y="790" width="1440" height="110" fill="#080205" fill-opacity="0.82"/>' +
+        '<line x1="0" y1="790" x2="1440" y2="790" stroke="#D4AF37" stroke-opacity="0.28"/>' +
+      "</svg>"
+    );
+  }
+
   function lamp(cls) {
     return (
       '<div class="amb-lamp ' + cls + '">' +
@@ -263,6 +284,7 @@
       return (
         '<div class="amb amb-jafar">' +
           '<div class="amb-texture"></div>' +
+          '<div class="amb-plane amb-plane--far">' + persianArchStageSVG() + "</div>" +
           rosette() +
           '<div class="amb-rays amb-rays--amber">' +
             '<span class="amb-ray" style="--r:12deg;left:18%"></span>' +

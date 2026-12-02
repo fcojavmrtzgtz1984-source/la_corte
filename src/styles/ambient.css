@@ -12,14 +12,20 @@
   pointer-events: none;
 }
 
-/* ─── Capa 1: Textura mineral / orgánica sutil (nunca fondo plano) ─── */
+/* ─── Capa 1: Texturas reales de materiales por reino (nunca fondo plano) ─── */
 .amb-texture {
   position: absolute;
   inset: 0;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.42;
+  background-size: 512px 512px;
+  background-repeat: repeat;
   pointer-events: none;
 }
+.amb-portada  .amb-texture { background-image: url("../../assets/textures/champagne-marble.webp"); opacity: 0.65; }
+.amb-malefica .amb-texture { background-image: url("../../assets/textures/stone-moss.webp"); opacity: 0.68; }
+.amb-ursula   .amb-texture { background-image: url("../../assets/textures/abyss-slate.webp"); opacity: 0.68; }
+.amb-scar     .amb-texture { background-image: url("../../assets/textures/savanna-basalt.webp"); opacity: 0.72; }
+.amb-jafar    .amb-texture { background-image: url("../../assets/textures/persian-marble.webp"); opacity: 0.72; }
 
 /* ─── Capa 2: Plano lejano arquitectónico / natural ─── */
 .amb-plane--far {

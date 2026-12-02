@@ -450,20 +450,24 @@
 .portal-card:hover .portal-cta-arrow { transform: translateX(5px); }
 
 .portal-card[data-universe="malefica"] {
-  --portal-bg: linear-gradient(165deg, #0D1F16 0%, #050907 78%);
-  --portal-border: rgba(16, 185, 129, 0.34); --portal-accent: #34D399; --portal-glow: rgba(16, 185, 129, 0.34);
+  --portal-bg: linear-gradient(165deg, rgba(13, 31, 22, 0.78), rgba(5, 9, 7, 0.92)), url("../../assets/textures/stone-moss.webp");
+  --portal-border: rgba(16, 185, 129, 0.36); --portal-accent: #34D399; --portal-glow: rgba(16, 185, 129, 0.34);
+  background-size: auto, 380px 380px;
 }
 .portal-card[data-universe="ursula"] {
-  --portal-bg: linear-gradient(165deg, #16123B 0%, #040615 78%);
-  --portal-border: rgba(45, 212, 191, 0.32); --portal-accent: #2DD4BF; --portal-glow: rgba(139, 92, 246, 0.42);
+  --portal-bg: linear-gradient(165deg, rgba(22, 18, 59, 0.76), rgba(4, 6, 21, 0.92)), url("../../assets/textures/abyss-slate.webp");
+  --portal-border: rgba(45, 212, 191, 0.36); --portal-accent: #2DD4BF; --portal-glow: rgba(139, 92, 246, 0.42);
+  background-size: auto, 380px 380px;
 }
 .portal-card[data-universe="scar"] {
-  --portal-bg: linear-gradient(165deg, #122717 0%, #050A06 78%);
-  --portal-border: rgba(34, 197, 94, 0.32); --portal-accent: #86EFAC; --portal-glow: rgba(34, 197, 94, 0.34);
+  --portal-bg: linear-gradient(165deg, rgba(18, 39, 23, 0.78), rgba(5, 10, 6, 0.92)), url("../../assets/textures/savanna-basalt.webp");
+  --portal-border: rgba(34, 197, 94, 0.36); --portal-accent: #86EFAC; --portal-glow: rgba(34, 197, 94, 0.34);
+  background-size: auto, 380px 380px;
 }
 .portal-card[data-universe="jafar"] {
-  --portal-bg: linear-gradient(165deg, #270B1A 0%, #090306 78%);
-  --portal-border: rgba(212, 175, 55, 0.38); --portal-accent: #FBBF24; --portal-glow: rgba(212, 175, 55, 0.36);
+  --portal-bg: linear-gradient(165deg, rgba(39, 11, 26, 0.74), rgba(9, 3, 6, 0.92)), url("../../assets/textures/persian-marble.webp");
+  --portal-border: rgba(212, 175, 55, 0.42); --portal-accent: #FBBF24; --portal-glow: rgba(212, 175, 55, 0.36);
+  background-size: auto, 380px 380px;
 }
 
 .lobby-footer {
