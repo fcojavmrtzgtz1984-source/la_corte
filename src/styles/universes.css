@@ -251,6 +251,16 @@
   .pact__grid { grid-template-columns: 1fr; gap: 22px; }
   .continue-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 768px) {
+  .realm-hero__video {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  .realm-hero__seal {
+    filter: none;
+  }
+}
+
 @media (max-width: 560px) {
   .realm-hero { min-height: 82svh; padding: 34px 16px 64px; }
   .realm-hero--scenic { min-height: 86svh; padding: 40px 14px 72px; }

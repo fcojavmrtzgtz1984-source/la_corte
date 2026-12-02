@@ -206,4 +206,49 @@
     var scene = SCENES[realm] || SCENES.portada;
     el.innerHTML = scene();
   };
+
+  CS.mountHeroVideo = function (video, heroSection) {
+    if (!video) return function () {};
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isMobile = window.matchMedia("(max-width: 768px)").matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+
+    if (reduce || (isMobile && saveData)) {
+      video.pause();
+      return function () {};
+    }
+
+    if (isMobile) {
+      video.preload = "metadata";
+    }
+
+    function tryPlay() {
+      var p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+
+    tryPlay();
+
+    // En móvil pausamos el video al salir del héroe para liberar GPU y mejorar el scroll
+    var io = null;
+    if (isMobile && heroSection && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(function (entries) {
+        var visible = entries[0] && entries[0].isIntersecting;
+        if (visible) tryPlay();
+        else video.pause();
+      }, { threshold: 0.05 });
+      io.observe(heroSection);
+    }
+
+    return function () {
+      if (io) io.disconnect();
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    };
+  };
 })(window.CS = window.CS || {});

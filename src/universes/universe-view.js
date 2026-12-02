@@ -227,24 +227,13 @@
     CS.mountRsvpForm(root, u.id);
     var stopGallery = CS.mountGallery(root);
 
-    var heroVideo = root.querySelector(".realm-hero__video");
-    if (heroVideo) {
-      heroVideo.muted = true;
-      heroVideo.loop = true;
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        var playPromise = heroVideo.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () {});
-        }
-      }
-    }
+    var stopHeroVideo = CS.mountHeroVideo(
+      root.querySelector(".realm-hero__video"),
+      root.querySelector("#entrada")
+    );
 
     return function () {
-      if (heroVideo) {
-        heroVideo.pause();
-        heroVideo.removeAttribute("src");
-        heroVideo.load();
-      }
+      stopHeroVideo();
       stopCountdown();
       stopGallery();
     };

@@ -500,6 +500,25 @@
   .hall-seal__name { opacity: 0.92; transform: none; font-size: 0.92rem; }
 }
 
+@media (max-width: 768px) {
+  /* En celular: promovemos el video a capa GPU y quitamos drop-shadow animado en los sellos */
+  .lobby-hero__video {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  .hall-seal__medallion {
+    filter: none;
+    animation: sealFloat 6.5s ease-in-out var(--seal-delay, 0s) infinite;
+    will-change: transform;
+  }
+  .hall-seal__shadow {
+    animation: none;
+    opacity: 0.55;
+  }
+  .hall-seal__ring { display: none; }
+  .hall-seal__aura { opacity: 0.45; }
+}
+
 @media (max-width: 600px) {
   .lobby-hero { padding: 22px 14px 48px; gap: 14px; }
   .lobby-studio-badge {

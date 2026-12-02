@@ -51,8 +51,9 @@
 
     var type = config.tipo;
     var colors = config.colores;
-    var mobile = window.innerWidth < 768;
-    var count = mobile ? Math.max(10, Math.round(config.cantidad * 0.5)) : config.cantidad;
+    var mobile = window.innerWidth <= 768;
+    var count = mobile ? Math.min(8, Math.max(5, Math.round(config.cantidad * 0.25))) : config.cantidad;
+    var lastFrame = 0;
 
     function pick() { return colors[Math.floor(Math.random() * colors.length)]; }
 
@@ -109,18 +110,26 @@
     for (var i = 0; i < count; i++) ps.push(spawn(true));
 
     function drawGlow(p, flick) {
-      ctx.globalAlpha = p.a * 0.22 * flick;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
-      ctx.fill();
+      if (!mobile) {
+        ctx.globalAlpha = p.a * 0.22 * flick;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.globalAlpha = p.a * flick;
+      ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    function frame() {
+    function frame(now) {
+      if (mobile && now && now - lastFrame < 34) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastFrame = now || 0;
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < ps.length; i++) {
         var p = ps[i];

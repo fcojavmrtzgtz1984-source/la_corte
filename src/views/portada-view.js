@@ -108,19 +108,8 @@
     CS.bindScrollTo(root);
     CS.mountReveal(root);
 
-    var hallVideo = root.querySelector(".lobby-hero__video");
-    if (hallVideo) {
-      hallVideo.muted = true;
-      hallVideo.loop = true;
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        var playPromise = hallVideo.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () {});
-        }
-      }
-    }
-
     var hero = root.querySelector("#lobby-hero");
+    var stopHeroVideo = CS.mountHeroVideo(root.querySelector(".lobby-hero__video"), hero);
     var io = null;
     if (hero && "IntersectionObserver" in window) {
       io = new IntersectionObserver(function (entries) {
@@ -131,11 +120,7 @@
     }
 
     return function () {
-      if (hallVideo) {
-        hallVideo.pause();
-        hallVideo.removeAttribute("src");
-        hallVideo.load();
-      }
+      stopHeroVideo();
       if (io) io.disconnect();
     };
   };

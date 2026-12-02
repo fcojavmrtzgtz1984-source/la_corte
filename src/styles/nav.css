@@ -118,7 +118,8 @@ body.coach-visible .dock-coach { opacity: 1; visibility: visible; transform: tra
     font-size: 0.5rem; letter-spacing: 0.04em;
   }
   .dock-btn__icon { width: 24px; height: 24px; }
-  .dock-btn__icon--seal { width: 26px; height: 26px; }
+  .dock-btn__icon--seal { width: 26px; height: 26px; filter: none; }
+  .dock-btn.is-active .dock-btn__icon--seal { animation: none; transform: scale(1.08); }
   .dock-btn--guide .dock-btn__icon { width: 20px; height: 20px; }
   .dock-btn__label { font-size: 0.5rem; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .dock-btn.is-active::after { bottom: 2px; }
