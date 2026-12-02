@@ -61,13 +61,13 @@
           "</div>" +
 
           '<div class="lobby-hero__content">' +
-            '<p class="lobby-eyebrow lobby-anim d1">' + c.edicion + " · " + q.nombreCompleto + "</p>" +
+            '<p class="lobby-eyebrow lobby-anim d1">' + c.edicion + " · " + c.titulo + "</p>" +
             '<h1 class="lobby-title lobby-anim d2">' +
-              '<span class="lobby-title__line">La Corte</span>' +
-              '<span class="lobby-title__small">de las</span>' +
-              '<span class="lobby-title__line">Sombras</span>' +
+              '<span class="lobby-title__line">' + q.nombreLineas[0] + "</span>" +
+              '<span class="lobby-title__surname">' + q.nombreLineas[1] + "</span>" +
             "</h1>" +
-            '<p class="lobby-phrase lobby-anim d3">' + c.citaPortada + "</p>" +
+            '<p class="lobby-phrase lobby-anim d3">«' + c.citaPortada + "»</p>" +
+            '<p class="lobby-welcome lobby-anim d4">' + c.fraseBienvenida + "</p>" +
             '<p class="lobby-date lobby-anim d4">' + f.diaSemana + " · " + f.fechaLegible + "</p>" +
           "</div>" +
 
@@ -96,8 +96,8 @@
         "</section>" +
 
         '<footer class="lobby-footer reveal">' +
-          '<p class="lobby-footer__quote">“' + c.fraseBienvenida + '”</p>' +
-          '<p class="lobby-footer__sign">' + q.padres + "</p>" +
+          '<p class="lobby-footer__quote">“' + c.citaPortada + '”</p>' +
+          (q.padres ? '<p class="lobby-footer__sign">' + q.padres + "</p>" : "") +
           CS.renderStudioCreditHTML() +
         "</footer>" +
       "</div>";

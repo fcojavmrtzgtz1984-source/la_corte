@@ -2,33 +2,39 @@
  * LA CORTE DE LAS SOMBRAS — CONFIGURACIÓN CENTRALIZADA DEL EVENTO
  * ================================================================
  * Único archivo de configuración para todos los datos del evento.
+ * Los campos marcados como `null` están pendientes de confirmación
+ * y se ocultan automáticamente hasta que se completen aquí.
  */
 (function (CS) {
   CS.EVENT_CONFIG = {
     concepto: {
       titulo: "La Corte de las Sombras",
-      subtitulo: "Cuatro Reinos · Una Noche Eterna",
-      edicion: "XV AÑOS",
+      subtitulo: "Cuatro Reinos · Una Noche Única",
+      edicion: "CELEBRACIÓN DE 18 AÑOS",
       fraseBienvenida:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+        "La Corte abre sus puertas para celebrar una noche única.",
       citaPortada:
-        "Donde la noche corona sus propios sueños, cuatro reinos despiertan para celebrar.",
+        "Dieciocho años. Cuatro reinos. Una noche destinada a convertirse en leyenda.",
       explicacion:
-        "Una invitación que se recorre como un palacio encantado: cuatro reinos, cada uno con su propia atmósfera, guardan los detalles de una misma noche inolvidable.",
-      invitacionReinos: "Cuatro reinos, una misma celebración",
+        "Una invitación que se recorre como un palacio encantado: cuatro reinos, cada uno con su propia atmósfera, guardan los detalles de la gran noche de Valeria.",
+      invitacionReinos: "La Corte abre sus puertas para celebrar una noche única",
       textoReinos:
-        "Elige el reino que más te cautive. En cualquiera de ellos encontrarás la información del evento, la confirmación de asistencia y la galería de recuerdos.",
+        "Elige el reino que más te cautive. En cualquiera de ellos encontrarás la información de la celebración de 18 años de Valeria, la confirmación de asistencia y la galería de recuerdos.",
     },
 
+    // Datos de la festejada (se mantiene la clave interna por compatibilidad)
     quinceanera: {
-      nombreCompleto: "Valeria Alejandra Montenegro",
+      nombreCompleto: "Valeria Danielle Baltazar Jacobo",
+      nombreLineas: ["Valeria Danielle", "Baltazar Jacobo"],
       nombreCorto: "Valeria",
-      iniciales: "V·M",
-      edad: 15,
-      padres: "Elena Montenegro & Alejandro Vance",
-      padrinos: "Sofía Castellanos & Sebastián León",
+      iniciales: "V·B",
+      edad: 18,
+      // Pendientes de confirmación: dejar en null hasta tener los nombres oficiales
+      padres: null,
+      padrinos: null,
     },
 
+    // Datos de fecha/lugar en demostración hasta confirmación definitiva
     fechaObjetivo: {
       isoMexico: "2027-06-25T19:00:00-06:00",
       zonaHoraria: "America/Mexico_City",
@@ -44,7 +50,7 @@
         subtitulo: "El Llamado de la Corte",
         contenido:
           "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras porttitor metus justo, ut fringilla velit aliquet sit amet.",
-        destacado: "Con la bendición de nuestros padres y padrinos",
+        destacado: "Celebración de 18 años en honor a Valeria Danielle Baltazar Jacobo",
       },
       fechaHora: {
         id: "fecha-hora",
@@ -57,8 +63,8 @@
       },
       ceremoniaReligiosa: {
         id: "ceremonia-religiosa",
-        titulo: "Ceremonia Religiosa",
-        subtitulo: "Votos bajo las Bóvedas",
+        titulo: "Ceremonia",
+        subtitulo: "Acto de Bienvenida",
         recinto: "Santuario de Santa María del Valle",
         hora: "18:00 hrs",
         direccion: "Lorem ipsum dolor sit amet, No. 404, Col. Nocturna",
@@ -91,7 +97,7 @@
         subtitulo: "Etiqueta de la Corte",
         etiqueta: "Gala Nocturna / Riguroso Formal",
         paletaSugerida: "Negro, Esmeralda, Violeta Profundo, Oro Antiguo, Plata",
-        restriccion: "Se reserva el color blanco y marfil exclusivamente para la quinceañera.",
+        restriccion: "Se reserva el color blanco y marfil exclusivamente para Valeria.",
         contenido:
           "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Class aptent taciti sociosqu ad litora torquent per conubia nostra.",
       },
@@ -100,10 +106,10 @@
         titulo: "Itinerario",
         subtitulo: "Crónica de la Velada",
         eventos: [
-          { hora: "18:00", titulo: "Ceremonia Religiosa", detalle: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+          { hora: "18:00", titulo: "Ceremonia de Apertura", detalle: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
           { hora: "19:30", titulo: "Cóctel de Bienvenida", detalle: "Sed do eiusmod tempor incididunt ut labore et dolore." },
-          { hora: "20:30", titulo: "Entrada Triunfal", detalle: "Ut enim ad minim veniam, quis nostrud exercitation." },
-          { hora: "21:15", titulo: "Vals de la Corte", detalle: "Duis aute irure dolor in reprehenderit in voluptate." },
+          { hora: "20:30", titulo: "Entrada de Valeria", detalle: "Ut enim ad minim veniam, quis nostrud exercitation." },
+          { hora: "21:15", titulo: "Brindis de la Corte", detalle: "Duis aute irure dolor in reprehenderit in voluptate." },
           { hora: "22:00", titulo: "Banquete Real", detalle: "Excepteur sint occaecat cupidatat non proident." },
           { hora: "23:30", titulo: "Gran Baile Nocturno", detalle: "Sunt in culpa qui officia deserunt mollit anim id est." },
         ],

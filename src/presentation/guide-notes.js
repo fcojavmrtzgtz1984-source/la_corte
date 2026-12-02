@@ -76,7 +76,7 @@
         hero: "Un palacio de oro y hechicería: cada tarjeta es un pergamino con la información de la celebración.",
         invitacionFormal: "Como un pergamino real, aquí se presenta el mensaje principal de la celebración.",
         ubicacion: "El mapa del tesoro: aquí encontrarás la ubicación de la recepción.",
-        rsvp: "Un contrato mágico: este apartado permite confirmar la asistencia y dejar un mensaje para la quinceañera.",
+        rsvp: "Un contrato mágico: este apartado permite confirmar la asistencia y dejar un mensaje para Valeria.",
         galeria: "La cámara de los tesoros reúne las fotografías del evento. Toca una imagen para ampliarla.",
       },
     },

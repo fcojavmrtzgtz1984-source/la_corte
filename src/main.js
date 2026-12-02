@@ -45,7 +45,7 @@
 
     CS.updateDock(route);
     window.scrollTo(0, 0);
-    document.title = (route === "portada" ? "" : CS.getUniverseById(route).titulo + " · ") + "La Corte de las Sombras — XV Años";
+    document.title = (route === "portada" ? "" : CS.getUniverseById(route).titulo + " · ") + "La Corte de las Sombras — Valeria Danielle Baltazar Jacobo · 18 Años";
   }
 
   function navigate(target) {

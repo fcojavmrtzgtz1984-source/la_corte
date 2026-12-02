@@ -43,7 +43,7 @@
             '<span class="rsvp-error" data-err="asistentes" aria-live="polite"></span>' +
           "</div>" +
           '<div class="rsvp-field">' +
-            '<label for="rsvp-mensaje-' + id + '">Mensaje para la quinceañera <em>(opcional)</em></label>' +
+            '<label for="rsvp-mensaje-' + id + '">Mensaje para Valeria <em>(opcional)</em></label>' +
             '<textarea id="rsvp-mensaje-' + id + '" class="rsvp-textarea" name="mensaje" rows="3" placeholder="Escribe tus mejores deseos…"></textarea>' +
           "</div>" +
           '<button type="submit" class="btn-lux btn-lux--full">' + universe.textos.rsvpBoton + "</button>" +

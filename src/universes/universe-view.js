@@ -54,6 +54,10 @@
       );
     }).join("");
 
+    var familyRows = [];
+    if (q.padres) familyRows.push(["Sus padres", q.padres]);
+    if (q.padrinos) familyRows.push(["Sus padrinos", q.padrinos]);
+
     var cards = [
       card({
         universe: u, key: "invitacionFormal", title: t.invitacionFormal.titulo, full: true,
@@ -61,7 +65,7 @@
           '<p class="card-highlight">' + t.invitacionFormal.destacado + "</p>" +
           '<p class="card-name">' + q.nombreCompleto + "</p>" +
           '<p class="card-text">' + t.invitacionFormal.contenido + "</p>" +
-          metaList([["Sus padres", q.padres], ["Sus padrinos", q.padrinos]]),
+          (familyRows.length ? metaList(familyRows) : ""),
       }),
       card({
         universe: u, key: "fechaHora", title: t.fechaHora.titulo,
@@ -143,7 +147,7 @@
           heroBackdropHTML +
           '<div class="realm-hero__inner">' +
             heroArtHTML +
-            '<p class="realm-hero__order">Reino ' + u.orden + " · " + CS.EVENT_CONFIG.concepto.titulo + "</p>" +
+            '<p class="realm-hero__order">Reino ' + u.orden + " · " + q.nombreCorto + " · " + q.edad + " Años</p>" +
             '<h1 class="realm-hero__title">' + u.titulo + "</h1>" +
             '<p class="realm-hero__subtitle">' + u.subtitulo + "</p>" +
             '<p class="realm-hero__intro">' + u.intro + "</p>" +
