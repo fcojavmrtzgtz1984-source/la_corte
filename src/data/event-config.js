@@ -29,8 +29,8 @@
       nombreCorto: "Valeria",
       iniciales: "V·B",
       edad: 18,
-      // Pendientes de confirmación: dejar en null hasta tener los nombres oficiales
-      padres: null,
+      // Nombres confirmados de los padres (padrinos siguen pendientes en null)
+      padres: "Penelope Jacobo Peralta & Tony Hernández Tello",
       padrinos: null,
     },
 
